@@ -1,0 +1,114 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile and settings",
+      "type": "object",
+      "properties": {
+        "fullName": { "type": "string" },
+        "email": { "type": "string" },
+        "role": { "type": "string", "enum": ["client", "admin"] },
+        "country": { "type": "string" },
+        "preferredContact": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["fullName", "email", "role", "createdAt"]
+    },
+    "Service": {
+      "title": "Service",
+      "description": "Available service definition",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "category": { "type": "string" },
+        "benefits": { "type": "array" },
+        "steps": { "type": "array" },
+        "priceRange": { "type": "string" },
+        "active": { "type": "boolean" }
+      },
+      "required": ["name", "description", "active"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "A service order placed by a client",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "userName": { "type": "string" },
+        "serviceId": { "type": "string" },
+        "serviceName": { "type": "string" },
+        "status": { "type": "string", "enum": ["processing", "in-progress", "completed", "on-hold"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "details": { "type": "object" }
+      },
+      "required": ["userId", "serviceId", "status", "createdAt"]
+    },
+    "AITool": {
+      "title": "AITool",
+      "description": "AI Tool available in the store",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "category": { "type": "string" },
+        "description": { "type": "string" },
+        "features": { "type": "array" },
+        "accessLink": { "type": "string" },
+        "active": { "type": "boolean" }
+      },
+      "required": ["name", "description", "active"]
+    },
+    "Payment": {
+      "title": "Payment",
+      "description": "Payment transaction record",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "orderId": { "type": "string" },
+        "amount": { "type": "number" },
+        "status": { "type": "string", "enum": ["paid", "pending", "refunded"] },
+        "method": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "orderId", "amount", "status", "createdAt"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "User notification",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "message": { "type": "string" },
+        "type": { "type": "string" },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "message", "read", "createdAt"]
+    },
+    "Message": {
+      "title": "Message",
+      "description": "Contact form or live chat message",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "subject": { "type": "string" },
+        "text": { "type": "string" },
+        "status": { "type": "string", "enum": ["unread", "resolved"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "email", "text", "status", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": { "schema": "User", "description": "User profile" },
+    "/services/{serviceId}": { "schema": "Service", "description": "List of services" },
+    "/orders/{orderId}": { "schema": "Order", "description": "Orders collection" },
+    "/aiTools/{toolId}": { "schema": "AITool", "description": "AI Tools store items" },
+    "/payments/{paymentId}": { "schema": "Payment", "description": "Transaction records" },
+    "/notifications/{notificationId}": { "schema": "Notification", "description": "User notifications" },
+    "/messages/{messageId}": { "schema": "Message", "description": "Inbound messages" },
+    "/admins/{userId}": { "schema": { "type": "object", "properties": { "uid": { "type": "string" } } }, "description": "Admin access list" }
+  }
+}
