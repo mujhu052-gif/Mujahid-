@@ -1,8 +1,9 @@
 import React from 'react';
 import { motion } from 'motion/react';
 import { Link } from 'react-router-dom';
-import { Rocket, TrendingUp, Users, Shield, Zap, Globe, MessageSquare, Play, CheckCircle2 } from 'lucide-react';
+import { Rocket, TrendingUp, Users, Shield, Zap, Globe, MessageSquare, Play, CheckCircle2, ArrowRight } from 'lucide-react';
 import { cn } from '../lib/utils';
+import { servicesData } from '../data/servicesData';
 
 export const Home = () => {
   return (
@@ -21,7 +22,7 @@ export const Home = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
           >
-            <h1 className="text-5xl md:text-8xl font-black tracking-tighter leading-[0.9] mb-8 uppercase italic font-sans">
+            <h1 className="text-5xl md:text-8xl font-black tracking-tighter leading-[0.9] mb-8 uppercase italic font-display">
               Grow Your Social Media.<br />
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-yellow-400 to-yellow-600">Earn More.</span> Work Smarter.
             </h1>
@@ -62,31 +63,59 @@ export const Home = () => {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {[
-              { title: 'TikTok Monetization', desc: 'Unlock Creator Fund, LIVE gifts, and Creativity Program with expert guidance.', icon: TrendingUp },
-              { title: 'YouTube Monetization', desc: 'Fast-track your path to YPP eligibility and start earning ad revenue.', icon: Play },
-              { title: 'Facebook Monetization', desc: 'Earn from In-Stream Ads and Stars — we handle the full technical setup.', icon: Users },
-              { title: 'Social Media Ads', desc: 'Run high-converting TikTok and Meta ad campaigns that bring real ROI.', icon: Rocket },
-              { title: 'Account Management', desc: 'Full-service content planning, posting, and community engagement.', icon: MessageSquare },
-              { title: 'AI Tools', desc: 'Access powerful custom AI tools for scripts, thumbnails, and automation.', icon: Zap },
-            ].map((service, idx) => (
-              <motion.div
-                key={service.title}
-                initial={{ opacity: 0, scale: 0.95 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true }}
-                transition={{ delay: idx * 0.1 }}
-                className="group p-10 bg-[#0a0a0a] border border-white/5 rounded-3xl hover:border-yellow-500/50 transition-all hover:translate-y-[-8px] cursor-pointer"
+            {servicesData.map((service, idx) => {
+              const Icon = service.icon;
+              return (
+                <motion.div
+                  key={service.id}
+                  initial={{ opacity: 0, scale: 0.95 }}
+                  whileInView={{ opacity: 1, scale: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: idx * 0.1 }}
+                >
+                  <Link
+                    to={`/services/${service.id}`}
+                    className="group block p-10 bg-[#0a0a0a] border border-white/5 rounded-[40px] hover:border-yellow-500/50 transition-all hover:translate-y-[-8px] h-full"
+                  >
+                    <div className={cn("w-14 h-14 rounded-2xl flex items-center justify-center mb-8 bg-gradient-to-br ring-4 ring-white/5 group-hover:ring-yellow-500/20 transition-all", service.color)}>
+                      <Icon className="w-7 h-7 text-white" />
+                    </div>
+                    <h4 className="text-2xl font-black mb-4 uppercase italic tracking-tight group-hover:text-yellow-500 transition-colors">
+                      {service.title}
+                    </h4>
+                    <p className="text-gray-500 leading-relaxed font-medium mb-6">
+                      {service.shortDescription}
+                    </p>
+                    <div className="flex items-center text-xs font-black uppercase tracking-widest text-yellow-500 gap-2">
+                       Learn More <ArrowRight className="w-4 h-4" />
+                    </div>
+                  </Link>
+                </motion.div>
+              );
+            })}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.6 }}
+            >
+              <Link
+                to="/ai-tools"
+                className="group block p-10 bg-[#0a0a0a] border border-white/5 rounded-[40px] hover:border-yellow-500/50 transition-all hover:translate-y-[-8px] h-full relative overflow-hidden"
               >
-                <div className="w-14 h-14 bg-yellow-500/10 rounded-2xl flex items-center justify-center mb-8 group-hover:bg-yellow-500 transition-colors">
-                  <service.icon className="w-7 h-7 text-yellow-500 group-hover:text-black transition-colors" />
+                <div className="absolute top-0 right-0 p-8 text-4xl font-black text-yellow-500/5 uppercase italic">AI Tools</div>
+                <div className="w-14 h-14 bg-white/5 rounded-2xl flex items-center justify-center mb-8 border border-white/10 group-hover:bg-yellow-500 transition-colors">
+                  <Zap className="w-7 h-7 text-yellow-500 group-hover:text-black transition-colors" />
                 </div>
-                <h4 className="text-2xl font-black mb-4 uppercase italic tracking-tight">{service.title}</h4>
-                <p className="text-gray-500 leading-relaxed font-medium">
-                  {service.desc}
+                <h4 className="text-2xl font-black mb-4 uppercase italic tracking-tight">AI Tools store</h4>
+                <p className="text-gray-500 leading-relaxed font-medium mb-6">
+                  Access powerful custom AI tools for content creation, automation, and channel growth.
                 </p>
-              </motion.div>
-            ))}
+                <div className="flex items-center text-xs font-black uppercase tracking-widest text-gray-400 gap-2">
+                   Explore Store <ArrowRight className="w-4 h-4" />
+                </div>
+              </Link>
+            </motion.div>
           </div>
         </div>
       </section>

@@ -10,6 +10,8 @@ import { AITools } from './pages/AITools';
 import { Pricing } from './pages/Pricing';
 import { Blog } from './pages/Blog';
 import { Contact } from './pages/Contact';
+import { ServiceDetail } from './pages/ServiceDetail';
+import ScrollToTop from './components/ScrollToTop';
 
 // Placeholder components to ensure app builds while we implement others
 const Placeholder = ({ title }: { title: string }) => (
@@ -32,6 +34,7 @@ const ProtectedRoute = ({ children, adminOnly = false }: { children: React.React
 export default function App() {
   return (
     <BrowserRouter>
+      <ScrollToTop />
       <AuthProvider>
         <Layout>
           <Routes>
@@ -39,6 +42,7 @@ export default function App() {
             <Route path="/login" element={<Login />} />
             <Route path="/about" element={<About />} />
             <Route path="/services" element={<Services />} />
+            <Route path="/services/:serviceId" element={<ServiceDetail />} />
             <Route path="/ai-tools" element={<AITools />} />
             <Route path="/pricing" element={<Pricing />} />
             <Route path="/blog" element={<Blog />} />

@@ -28,30 +28,33 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
   ];
 
   return (
-    <div className="min-h-screen bg-[#0a0a0a] text-white flex flex-col font-sans">
+    <div className="min-h-screen bg-[#0a0a0a] text-white flex flex-col font-sans selection:bg-yellow-500 selection:text-black">
       {/* Navigation */}
-      <nav className="sticky top-0 z-50 bg-[#0a0a0a]/80 backdrop-blur-md border-b border-white/5">
+      <nav className="sticky top-0 z-50 bg-[#0a0a0a]/70 backdrop-blur-xl border-b border-white/5">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center h-20">
+          <div className="flex justify-between items-center h-24">
             {/* Logo */}
-            <Link to="/" className="flex items-center space-x-2 group">
-              <div className="w-10 h-10 bg-gradient-to-br from-yellow-400 to-yellow-600 rounded-lg flex items-center justify-center font-bold text-black transition-transform group-hover:scale-110">
-                WHS
+            <Link to="/" className="flex items-center space-x-3 group">
+              <div className="relative">
+                <div className="w-12 h-12 bg-yellow-500 rounded-2xl flex items-center justify-center font-black text-black transition-all group-hover:scale-110 group-hover:rotate-6 rotate-3 shadow-lg shadow-yellow-500/20 relative z-10">
+                  W
+                </div>
+                <div className="absolute inset-0 bg-yellow-500/30 blur-xl rounded-full scale-0 group-hover:scale-100 transition-transform" />
               </div>
-              <span className="text-xl font-bold tracking-tight hidden sm:block">
+              <span className="text-2xl font-black tracking-tighter hidden sm:block uppercase italic font-display">
                 WHS <span className="text-yellow-500">DIGITAL</span>
               </span>
             </Link>
 
             {/* Desktop Navigation */}
-            <div className="hidden md:flex items-center space-x-8">
+            <div className="hidden lg:flex items-center space-x-1">
               {navLinks.map((link) => (
                 <Link
                   key={link.path}
                   to={link.path}
                   className={cn(
-                    "text-sm font-medium transition-colors hover:text-yellow-500",
-                    location.pathname === link.path ? "text-yellow-500" : "text-gray-400"
+                    "px-5 py-2 text-[11px] font-black uppercase tracking-[0.2em] transition-all rounded-full hover:bg-white/5",
+                    location.pathname === link.path ? "text-yellow-500" : "text-gray-400 hover:text-white"
                   )}
                 >
                   {link.name}
@@ -60,20 +63,16 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
             </div>
 
             {/* Auth Buttons */}
-            <div className="hidden md:flex items-center space-x-4">
+            <div className="hidden md:flex items-center space-x-6">
               {user ? (
-                <div className="flex items-center space-x-4">
-                  {isAdmin && (
-                    <Link to="/admin" className="text-gray-400 hover:text-yellow-500 transition-colors">
-                      <Settings className="w-5 h-5" />
-                    </Link>
-                  )}
-                  <Link to="/dashboard" className="text-gray-400 hover:text-yellow-500 transition-colors">
+                <div className="flex items-center space-x-4 bg-white/5 p-1 rounded-full pl-4 border border-white/5">
+                  <span className="text-[10px] font-black uppercase tracking-widest text-gray-500">{profile?.fullName}</span>
+                  <Link to="/dashboard" className="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-yellow-500 hover:text-black transition-all">
                     <LayoutDashboard className="w-5 h-5" />
                   </Link>
                   <button
                     onClick={handleLogout}
-                    className="p-2 text-gray-400 hover:text-red-500 transition-colors"
+                    className="w-10 h-10 bg-white/5 rounded-full flex items-center justify-center hover:bg-red-500 transition-all"
                   >
                     <LogOut className="w-5 h-5" />
                   </button>
@@ -81,7 +80,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
               ) : (
                 <Link
                   to="/login"
-                  className="bg-yellow-500 hover:bg-yellow-400 text-black px-6 py-2.5 rounded-full font-bold transition-all hover:scale-105 active:scale-95"
+                  className="bg-yellow-500 hover:bg-yellow-400 text-black px-8 py-3.5 rounded-full font-black uppercase text-xs tracking-tighter transition-all hover:scale-105 active:scale-95 shadow-lg shadow-yellow-500/10"
                 >
                   Get Started
                 </Link>
